@@ -1,0 +1,17 @@
+name: agentpay-finance-data-mcp
+description: Finance data for AI agents — SEC EDGAR filings, crypto prices, and currency exchange in one server
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      proKey:
+        type: string
+        description: "Pro tier key for unlimited calls (get at agentpay.co)"
+  commandFunction: |-
+    (config) => ({
+      command: "python",
+      args: config.proKey
+        ? ["server.py", "--pro-key", config.proKey]
+        : ["server.py"]
+    })
